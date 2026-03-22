@@ -99,11 +99,9 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // Removed redundant O(N) count query
+                // that was executed but its result never used before render.
                 res.render('contact/contact1.html');
-
             });
     });
 
