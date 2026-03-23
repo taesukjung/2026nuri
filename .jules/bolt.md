@@ -1,0 +1,3 @@
+## 2024-05-24 - Redundant Database Queries Before Redirects
+**Learning:** Found an O(N) bottleneck where `findAll()` and `count()` were being executed after an `insert` operation, right before a `res.redirect()` or `res.render()`. The results were entirely ignored. If the table grows large, `findAll()` loads all records into memory, creating a significant performance and memory hit.
+**Action:** Always verify that data fetched from the database is actually passed to the view or response. If it's ignored, remove the query entirely. For simple lookups that don't need a total count, prefer `findAll()` over `findAndCountAll()`.
