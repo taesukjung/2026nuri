@@ -1,0 +1,4 @@
+## 2025-02-18 - Remove Hardcoded Secrets
+**Vulnerability:** Hardcoded SMTP and Database credentials (passwords, usernames, hosts) were embedded directly in `routes/mailController.js` and `config/config.json`.
+**Learning:** Checking credentials directly into version control exposes critical infrastructure to any individual with read access to the repository, leading to severe unauthorized access and data breaches. Using configuration files correctly means separating secrets from the codebase.
+**Prevention:** Rely on environment variables (e.g., `process.env.SMTP_USER`, `process.env.DB_PASSWORD`) injected at runtime to manage secrets securely. Update `models/index.js` to prioritize reading secrets from `process.env`. Never commit `.env` files or raw secrets. Write unit tests to check for their inadvertent re-introduction (using base64-encoded search strings).
