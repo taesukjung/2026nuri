@@ -1,0 +1,4 @@
+## 2024-05-18 - Fix Path Traversal in dynamic view routes
+**Vulnerability:** The dynamic view routes `/move/:dir/:file` and `/en/move/:dir/:file` directly consumed user input (`req.params.dir` and `req.params.file`) in `res.render()` without validation, creating a Local File Inclusion (LFI) / Path Traversal vulnerability.
+**Learning:** Even when routing frameworks like Express sanitize paths to some extent (e.g. converting `..` in URL resolution), URL-encoded variants (like `%2E%2E%2F`) can still reach endpoint parameters and be executed in potentially dangerous functions like `res.render()`.
+**Prevention:** Always use allow-list validation (e.g., regex `^[a-zA-Z0-9_-]+$`) on URL parameters that map to file system paths or views, explicitly rejecting any unexpected characters before rendering.
