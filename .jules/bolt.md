@@ -1,0 +1,3 @@
+## 2024-03-24 - Unnecessary Database Queries
+**Learning:** The codebase previously contained a performance bottleneck where expensive queries (`findAll()`, `count()`) were executed immediately prior to redirects or renders, but the fetched data was never passed to the view or used in any way, resulting in O(N) database operations that provided no value.
+**Action:** Always verify if fetched data is actually passed to the view/redirect in route controllers, and delete redundant queries. Additionally, when only `result.rows` is needed from a `.findAndCountAll()` call, replace it with `.findAll()` to eliminate the unneeded `COUNT` query.
