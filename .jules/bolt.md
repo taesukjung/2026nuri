@@ -1,0 +1,3 @@
+## 2024-05-14 - Redundant Database Queries Before Redirects/Renders
+**Learning:** Found a specific anti-pattern in `routes/refController.js` and `routes/bbsController.js` where `findAll()` and `count()` queries were executed immediately after a database insert, but their results were completely ignored because the response immediately triggered a `res.redirect()` or `res.render()`. This results in an unnecessary O(N) database load and slower response times.
+**Action:** When working on Express routes, always check if database query results are actually used in the subsequent response. If a route merely redirects or renders a static template without passing the queried data, remove the redundant queries to avoid unnecessary database load.
