@@ -1,0 +1,4 @@
+## 2024-05-24 - Remove Hardcoded Database Secrets
+**Vulnerability:** Hardcoded database credentials (username, password, database name, host) were found in `config/config.json`. Although `models/index.js` supported reading from environment variables using `use_env_variable`, the configuration file itself contained sensitive production information in plaintext.
+**Learning:** Having sensitive information like database credentials hardcoded into configuration files exposes the system if the repository is compromised. Even if the codebase supports loading environment variables, the default values should never be the actual credentials. They need to be placeholders.
+**Prevention:** Use environment variables for all secrets and only include placeholder values in codebase files like `config.json`. Explicitly map environment variables to config values in the startup script (`models/index.js`).
