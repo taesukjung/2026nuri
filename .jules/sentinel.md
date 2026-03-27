@@ -1,0 +1,4 @@
+## 2024-05-24 - Fix Hardcoded Database Credentials
+**Vulnerability:** Hardcoded database credentials (`username`, `password`, `database`, `host`) for all environments (development, test, production) were present in `config/config.json`.
+**Learning:** Hardcoding secrets in configuration files checked into version control exposes sensitive data to anyone with access to the repository, potentially leading to unauthorized database access and data breaches.
+**Prevention:** Remove hardcoded credentials from configuration files and replace them with placeholder values. Modify the database connection initialization logic to prioritize environment variables (`process.env.DB_DATABASE`, `process.env.DB_USERNAME`, `process.env.DB_PASSWORD`, `process.env.DB_HOST`, `process.env.DB_PORT`), ensuring secrets are injected securely at runtime without being stored in source code.
