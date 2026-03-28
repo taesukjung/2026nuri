@@ -1,0 +1,3 @@
+## 2024-05-24 - Unnecessary Database Queries as Bottlenecks
+**Learning:** Executing database queries like `count()` or `findAll()` just before `res.redirect()` or `res.render()` without passing their results to the view is a wasteful O(N) performance bottleneck specific to how this codebase's controllers have been structured. Furthermore, using `findAndCountAll()` is an anti-pattern when the result count is ignored, as it triggers an unnecessary `SELECT COUNT(*)` query.
+**Action:** When inspecting route handlers, verify that all fetched data is actively consumed. Remove unused database queries, especially those executed immediately before resolving a request, and strictly replace `findAndCountAll` with `findAll` when pagination metadata is not required by the client.

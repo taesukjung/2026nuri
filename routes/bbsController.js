@@ -99,11 +99,9 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // Removed unnecessary O(N) query here (count)
+                // Since the output is not sent to the response, it's a wasteful bottleneck
                 res.render('contact/contact1.html');
-
             });
     });
 
@@ -169,12 +167,13 @@ module.exports = (app) => {
     })
 
     router.get('/getContent', function (req, res, next) {
-        tbl_bbs.findAndCountAll({
+        // Optimized: Changed findAndCountAll to findAll since count is not used in the response
+        tbl_bbs.findAll({
             where: { b_id: req.query.b_id }
         })
             .then(function (result) {
                 res.send({
-                    BBS_LIST: result.rows
+                    BBS_LIST: result
                 })
             })
     })
