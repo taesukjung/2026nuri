@@ -1,0 +1,4 @@
+## 2024-03-29 - Fixed Local File Inclusion (Path Traversal) in Dynamic Views
+**Vulnerability:** The dynamic view routes (`routes/move.js`, `routes/enMove.js`) passed user-supplied `req.params.dir` and `req.params.file` directly into `res.render()` without validation. This allowed an attacker to read/execute arbitrary files on the filesystem by passing path traversal characters like `..%2F..%2Fpackage` and `json` as parameters.
+**Learning:** Using Express.js `res.render` with unvalidated input allows an attacker to control the view path, resulting in Local File Inclusion (LFI). Express decodes URI-encoded characters, rendering simple traversal strings effective even when URL-encoded.
+**Prevention:** Always validate user input against a strict allowlist or strong regular expressions. Prevent path traversal by strictly matching alphanumeric characters, dashes, and underscores for directories and files instead of allowing arbitrary string combinations.
