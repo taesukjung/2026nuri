@@ -169,12 +169,13 @@ module.exports = (app) => {
     })
 
     router.get('/getContent', function (req, res, next) {
-        tbl_bbs.findAndCountAll({
+        // Bolt: Optimized query by replacing findAndCountAll with findAll since count is not used
+        tbl_bbs.findAll({
             where: { b_id: req.query.b_id }
         })
             .then(function (result) {
                 res.send({
-                    BBS_LIST: result.rows
+                    BBS_LIST: result // Bolt: findAll returns the array directly, not an object with a rows property
                 })
             })
     })
