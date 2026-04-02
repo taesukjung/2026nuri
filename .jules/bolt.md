@@ -1,0 +1,4 @@
+## 2024-05-18 - Remove Wasteful Database Queries Before View Renders
+
+**Learning:** The application contained an O(N) performance anti-pattern where unused database queries (like `findAll()` or `count()`) were executed immediately before `res.redirect()` or `res.render()` calls, without their results ever being passed to the view. Additionally, using `findAndCountAll` is wasteful if the endpoint only returns the array of rows (`result.rows`) and discards the total count.
+**Action:** When refactoring route controllers, always ensure that any data fetched from the database is actually utilized in the subsequent render or redirect. If only the rows are needed, replace `findAndCountAll` with `findAll` and adjust the response mapping from `result.rows` to `result` directly to prevent unnecessary `SELECT COUNT(*)` queries.
