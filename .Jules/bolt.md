@@ -1,0 +1,3 @@
+## 2026-04-03 - Removed O(N) bottleneck and unnecessary queries
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without passing the fetched data to the view is an O(N) bottleneck in this codebase. Additionally, using `findAndCountAll` when only the rows are needed adds an unnecessary `COUNT(*)` query.
+**Action:** Remove these unused queries to save memory and database resources. Replace `findAndCountAll` with `findAll` when the total count is unused, and update the response payload mapping appropriately.
