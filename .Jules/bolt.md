@@ -1,0 +1,3 @@
+## 2024-04-04 - Sequelize findAndCountAll and Dead Queries
+**Learning:** The codebase has a recurring anti-pattern of executing expensive `findAll()` or `count()` database queries immediately before `res.redirect()` or `res.render()`, discarding the result and causing an O(N) bottleneck. Additionally, `findAndCountAll()` is used for single item fetches where the count is ignored, executing an unnecessary `SELECT COUNT(*)`.
+**Action:** Removed dead queries before redirects/renders and refactored `findAndCountAll()` to `findAll()` when total count isn't needed, mapping `result` directly instead of `result.rows`.
