@@ -204,6 +204,14 @@
     padding-top: 10px;
 }
 
+.globe-item button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+}
+
 .icon-globe {
     width: 28px;
     height: 28px;
