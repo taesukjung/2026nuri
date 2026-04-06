@@ -1,7 +1,7 @@
 {
   "development": {
     "username": "niswww",
-    "password": "nisww#@1",
+    "password": "PLACEHOLDER_PASSWORD",
     "database": "niswww",
     "host": "121.126.171.29",
     "port": "3306",
@@ -10,7 +10,7 @@
   },
   "test": {
     "username": "niswww",
-    "password": "nisww#@1",
+    "password": "PLACEHOLDER_PASSWORD",
     "database": "niswww",
     "host": "121.126.171.29",
     "port": "3306",
@@ -19,7 +19,7 @@
   },
   "production": {
     "username": "niswww",
-    "password": "nisww#@1",
+    "password": "PLACEHOLDER_PASSWORD",
     "database": "niswww",
     "host": "121.126.171.29",
     "port": "3307",
