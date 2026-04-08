@@ -1,0 +1,3 @@
+## 2024-04-08 - Extraneous Queries Before Redirect/Render
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without passing the fetched data to the view creates an O(N) memory and performance bottleneck in route controllers.
+**Action:** Always verify that fetched data is actually utilized by the client response, and remove extraneous queries to prevent unnecessary database load and memory usage.
