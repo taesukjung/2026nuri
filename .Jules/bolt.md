@@ -1,0 +1,3 @@
+## 2024-05-24 - Removed O(N) Extraneous Queries Before Redirect
+**Learning:** The application was fetching all records using `findAll()` and executing `count()` immediately before `res.redirect()` or `res.render()` in controllers like `refController.js` and `bbsController.js`. This creates a severe O(N) memory and DB bottleneck since the fetched data is discarded and not passed to the view or response.
+**Action:** Always verify that fetched data is actually utilized in the response. Remove `findAll()` and `count()` queries when their results are discarded before a redirect or render.
