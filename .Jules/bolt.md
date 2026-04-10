@@ -1,0 +1,3 @@
+## 2025-04-10 - Extraneous DB Queries on Redirect/Render
+**Learning:** Identified a codebase-specific anti-pattern where route controllers execute wasteful queries (like `count()` or `findAll()`) immediately before `res.redirect()` or `res.render()` without passing the fetched data to the view. Also, using `findAndCountAll` when the total count is ignored wastes a `SELECT COUNT(*)` query.
+**Action:** Systematically remove unused database queries from controllers to prevent unnecessary database overhead and O(N) memory bottlenecks, and replace `findAndCountAll` with `findAll` when only the result array is needed.
