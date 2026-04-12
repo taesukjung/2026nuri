@@ -1,0 +1,3 @@
+## 2024-05-24 - Remove extraneous O(N) database queries before view rendering
+**Learning:** In route controllers (`refController.js`, `bbsController.js`), there were unused database queries (`findAll()`, `count()`) executing immediately before `res.redirect()` or `res.render()`. This is a severe anti-pattern because the fetched data is discarded, and as the table grows, fetching all records into memory creates an O(N) memory and performance bottleneck.
+**Action:** Always verify that data fetched from database queries is actually passed to the response or used in subsequent logic. If not, remove the extraneous queries to save CPU, memory, and database overhead.
