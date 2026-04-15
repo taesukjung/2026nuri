@@ -1,0 +1,3 @@
+## 2025-04-15 - Redundant Database Queries Before Redirects
+**Learning:** In this codebase, data modification endpoints like `/insert` sometimes contain unused blocking `findAll()` queries or unawaited `count()` queries right before sending a redirect or render response. This pattern creates an O(N) performance bottleneck and wastes database I/O resources because the fetched data is never passed to the view or used in the redirect.
+**Action:** Always verify if queries fetched before a `res.redirect()` or `res.render()` are actually utilized. If not, safely remove them to decrease response latency and free up database connections.
