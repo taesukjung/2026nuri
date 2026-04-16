@@ -1,0 +1,3 @@
+## 2024-04-16 - Eliminate Dead Database Queries in Route Handlers
+**Learning:** O(N) queries like `findAll()` or `count()` executed immediately before `res.redirect()` or `res.render()` without passing the fetched data to the view create severe memory and performance bottlenecks. Unawaited database queries in async `.then()` blocks do not block client response time but still needlessly consume database connections and background I/O resources.
+**Action:** Always verify if fetched data is actually being used by the view or response codebase-wide. Remove extraneous queries from route controllers.
