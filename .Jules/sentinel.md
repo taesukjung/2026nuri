@@ -1,0 +1,4 @@
+## 2026-04-18 - Path Traversal in Dynamic View Routes
+**Vulnerability:** Dynamic route parameters (`/:dir/:file`) were passed directly to `res.render()` without validation, allowing Local File Inclusion (LFI) via path traversal techniques (e.g., `..%2F..%2Fpackage.json`).
+**Learning:** In Express routes, URL encoded path segments (e.g., `%2F` for `/`) are decoded *before* route matching. Relying solely on the presence of `/` in route definitions is insufficient to block traversal.
+**Prevention:** Ensure dynamic view routes implement strict Express route-level regex constraints (e.g., `/:dir([a-zA-Z0-9_-]+)/:file([a-zA-Z0-9_.-]+)`) to explicitly whitelist permitted characters and automatically block traversal sequences.
