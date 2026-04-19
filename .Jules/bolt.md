@@ -1,0 +1,3 @@
+## 2024-04-19 - Removed extraneous queries before redirect
+**Learning:** Found a severe performance anti-pattern in route controllers (`insert` routes) where massive `findAll()` queries were awaited, or unawaited `count()` queries were executed, simply to log a line or be discarded right before a redirect. This introduces O(N) database latency directly into the client request-response lifecycle and unneeded background DB contention.
+**Action:** Always verify if fetched data is actively consumed by the response or view. If unused, remove the query entirely to prevent unnecessary DB contention and latency bottlenecks.
