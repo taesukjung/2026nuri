@@ -98,14 +98,9 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_ref.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
-                tbl_ref.findAll({ order: [['b_date', 'DESC'], ['b_id', 'DESC']] })
-                    .then(function (result) {
-                        // res.send(result)
-                        res.redirect('/move/archive/casestudy.html');
-                    })
+                // ⚡ Bolt: Removed extraneous unawaited count() and findAll() queries.
+                // Fetching the entire table before a redirect creates an O(N) memory and latency bottleneck.
+                res.redirect('/move/archive/casestudy.html');
 
             });
     });
