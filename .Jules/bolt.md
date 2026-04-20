@@ -1,0 +1,3 @@
+## 2024-04-20 - Remove extraneous queries before redirect
+**Learning:** Found an anti-pattern where an expensive O(N) database query (`findAll`) was executed immediately prior to a `res.redirect()` without passing any data. The `res.send()` had been commented out historically, leaving a lingering bottleneck that unnecessarily consumed memory and database resources. Also found unawaited `.count()` queries whose only purpose was console logging.
+**Action:** When refactoring Express routes, always check if fetched data is actually being consumed by the response or view. Remove unneeded queries to drastically reduce latency and memory overhead.
