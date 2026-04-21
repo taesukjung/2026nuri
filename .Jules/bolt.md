@@ -1,0 +1,3 @@
+## 2024-04-21 - Extraneous Queries Blocking Redirects
+**Learning:** In this codebase's architecture, we discovered an anti-pattern where heavy queries like `findAll()` were being executed and awaited right before a `res.redirect()`, without the data being passed to the view. This creates an O(N) memory and performance bottleneck that significantly increases measurable response latency. Unawaited queries like `count()` inside `.then()` also silently consume DB connections in the background.
+**Action:** Always verify that fetched data is actually being used by the view or response codebase-wide. Remove extraneous queries from route controllers before redirect/render.

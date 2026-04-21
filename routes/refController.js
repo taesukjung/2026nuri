@@ -98,15 +98,10 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_ref.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
-                tbl_ref.findAll({ order: [['b_date', 'DESC'], ['b_id', 'DESC']] })
-                    .then(function (result) {
-                        // res.send(result)
-                        res.redirect('/move/archive/casestudy.html');
-                    })
-
+                // Bolt: Removed unnecessary count() and findAll() queries before redirect.
+                // These were fetching the entire table on every insert without using the data,
+                // causing an O(N) performance bottleneck and silent background connection use.
+                res.redirect('/move/archive/casestudy.html');
             });
     });
 
