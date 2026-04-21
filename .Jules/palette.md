@@ -1,3 +1,3 @@
-## 2026-02-10 - Inquiry Form Accessibility & Interaction
-**Learning:** The public inquiry form (`views/contact/inquiry.html`) was completely inaccessible to keyboard users (link-based submission) and lacked any feedback during submission, which is critical for a contact form.
-**Action:** Replace `<a>` with `<button type="submit">`, add hidden labels for screen readers, and implement a loading state during form submission. Apply similar patterns to other forms if encountered.
+## 2024-05-24 - Interactive Icon-Only Images Need Semantic Button Wrappers
+**Learning:** Raw `<img>` elements used as interactive icons (like the top navigation language globe) completely lack keyboard accessibility and screen reader context. Simply adding an `alt` attribute is insufficient for interactivity.
+**Action:** Always wrap interactive icon-only images in a `<button>` element with a descriptive `aria-label`, and set the image's `alt` to `""` to prevent redundant screen reader announcements while enabling native tab indexing and keyboard activation (Enter/Space). Utilize existing CSS utility classes (e.g., `.tab-btn`) to visually reset the button.
