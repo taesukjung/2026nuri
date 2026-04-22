@@ -1,0 +1,3 @@
+## 2024-05-23 - Extraneous Queries Before Redirects/Renders
+**Learning:** Database queries executed immediately before `res.redirect()` or `res.render()` (e.g., `findAll()` or `count()`) without their results being passed to the view create O(N) memory bottlenecks and significantly increase response latency. Unawaited queries in `.then()` blocks consume background connections/I/O.
+**Action:** Always verify fetched data is actively used in the response payload or view. If not, remove the extraneous queries entirely, and refactor unused `findAndCountAll` calls to `findAll` to save query overhead.
