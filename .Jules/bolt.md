@@ -1,0 +1,3 @@
+## 2024-05-24 - Redundant Database Queries Before View Renders
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without passing the fetched data to the view creates an O(N) memory and performance bottleneck. Similarly, using `findAndCountAll()` when the total count is unused wastes query overhead.
+**Action:** Always verify fetched data is actually being used by the view or response codebase-wide, and remove extraneous queries from route controllers. Use `findAll()` instead of `findAndCountAll()` if the count is not needed, remembering to update the response mapping appropriately.
