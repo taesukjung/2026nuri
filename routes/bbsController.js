@@ -99,9 +99,8 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // ⚡ Bolt: Removed unawaited count query that consumed database connections
+                // and I/O resources in the background after insertion.
                 res.render('contact/contact1.html');
 
             });
