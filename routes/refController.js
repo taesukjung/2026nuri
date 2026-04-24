@@ -98,15 +98,10 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_ref.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
-                tbl_ref.findAll({ order: [['b_date', 'DESC'], ['b_id', 'DESC']] })
-                    .then(function (result) {
-                        // res.send(result)
-                        res.redirect('/move/archive/casestudy.html');
-                    })
-
+                // ⚡ Bolt: Removed unawaited count query and redundant findAll query
+                // that blocked the redirect. This eliminates O(N) memory allocation
+                // and prevents connection pool exhaustion when inserting.
+                res.redirect('/move/archive/casestudy.html');
             });
     });
 
