@@ -99,11 +99,8 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // ⚡ Bolt: removed unused background count query
                 res.render('contact/contact1.html');
-
             });
     });
 
@@ -117,14 +114,9 @@ module.exports = (app) => {
             .then(function (record) {
 
                 // 조회수 update
-                tbl_bbs.update(
-                    {
-                        b_count: record.b_count + 1
-                    },
-                    {
-                        where: { b_id: b_id }
-                    }).
-                    then(function (result) {
+                // ⚡ Bolt: Using atomic increment to prevent race conditions and save query overhead
+                record.increment('b_count')
+                    .then(function () {
                         record.b_text = record.b_text.replace(/\n/g, "").replace(/&nbsp;/g, " ");
                         console.log("record :: " + record.b_text);
                         res.render('contact/contact1_view.html', { bbs: record })
@@ -169,12 +161,13 @@ module.exports = (app) => {
     })
 
     router.get('/getContent', function (req, res, next) {
-        tbl_bbs.findAndCountAll({
+        // ⚡ Bolt: using findAll instead of findAndCountAll to avoid unnecessary COUNT query
+        tbl_bbs.findAll({
             where: { b_id: req.query.b_id }
         })
             .then(function (result) {
                 res.send({
-                    BBS_LIST: result.rows
+                    BBS_LIST: result
                 })
             })
     })
@@ -186,8 +179,9 @@ module.exports = (app) => {
         let b_id = req.query.b_id
         tbl_bbs.findOne({ where: { b_id: b_id } })
             .then(function (record) {
-                tbl_bbs.update({ b_count: record.b_count + 1 }, { where: { b_id: b_id } })
-                    .then(function (result) {
+                // ⚡ Bolt: Using atomic increment to prevent race conditions
+                record.increment('b_count')
+                    .then(function () {
                         record.b_text = record.b_text.replace(/\n/g, "").replace(/&nbsp;/g, " ");
                         // Assuming notice-view handles content display appropriately.
                         res.render('archive/notice-view.html', { bbs: record })
