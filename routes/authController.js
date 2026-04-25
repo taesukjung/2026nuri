@@ -1,4 +1,5 @@
 var express = require('express');
+var crypto = require('crypto');
 var router = express.Router();
 
 
@@ -12,7 +13,15 @@ module.exports = () => {
             where: { w_id: 'admin' }
         })
             .then(function (record) {
-                return record && record.w_passwd == req.body.w_passwd;
+                if (!record || typeof record.w_passwd !== 'string' || typeof req.body.w_passwd !== 'string') {
+                    return false;
+                }
+                const storedBuf = Buffer.from(record.w_passwd);
+                const inputBuf = Buffer.from(req.body.w_passwd);
+                if (storedBuf.length !== inputBuf.length) {
+                    return false;
+                }
+                return crypto.timingSafeEqual(storedBuf, inputBuf);
             });
     };
 
