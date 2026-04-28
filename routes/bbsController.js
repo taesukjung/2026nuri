@@ -99,11 +99,8 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // Bolt: Removed unused unawaited background database query (count) to free connections
                 res.render('contact/contact1.html');
-
             });
     });
 
