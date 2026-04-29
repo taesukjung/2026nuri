@@ -1,0 +1,4 @@
+## 2024-05-14 - Prevent Path Traversal in Express View Routes
+**Vulnerability:** Dynamic view routes (`routes/move.js`, `routes/enMove.js`) directly construct paths for `res.render()` using unvalidated URL parameters (`req.params.dir`, `req.params.file`). This allows path traversal (e.g., `%2e%2e%2f` resulting in `../`) and potentially arbitrary file read/execution depending on the view engine configuration.
+**Learning:** Express decodes URL-encoded parameters *before* route matching. Relying solely on `/:dir/:file` is insufficient as it matches traversal sequences.
+**Prevention:** Apply strict regex constraints directly in the Express route definition (e.g., `/:dir([a-zA-Z0-9_-]+)/:file([a-zA-Z0-9_.-]+)`) to whitelist alphanumeric characters, hyphens, underscores, and periods, effectively blocking path traversal sequences like `..` or `/` within the parameter itself.
