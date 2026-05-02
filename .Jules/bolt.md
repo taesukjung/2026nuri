@@ -1,0 +1,3 @@
+## 2024-05-13 - [Unawaited Database Queries for Logging]
+**Learning:** Found unawaited `count()` and `findAll()` queries inside asynchronous `.then()` blocks in Express routes (like `routes/refController.js` and `routes/bbsController.js`). Even if they are just for logging or not awaited by the primary response logic, they still consume database connections, memory, and add background load/latency.
+**Action:** Remove extraneous database queries executed inside `.then()` blocks that aren't necessary for the response. Always trace database calls to confirm their result is actively used by the view/client.
