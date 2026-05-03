@@ -99,11 +99,8 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // Optimization: Render view directly without executing unused queries (e.g., tbl_bbs.count) to reduce DB load
                 res.render('contact/contact1.html');
-
             });
     });
 
