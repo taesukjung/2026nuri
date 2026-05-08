@@ -204,15 +204,31 @@
     padding-top: 10px;
 }
 
-.icon-globe {
-    width: 28px;
-    height: 28px;
+.globe-btn {
+    background: none;
+    border: none;
+    padding: 0;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: opacity 0.3s ease;
 }
 
-.icon-globe:hover {
+.globe-btn:focus-visible {
+    outline: 2px solid var(--color-black, #000);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.globe-btn:hover {
     opacity: 0.8;
+}
+
+.icon-globe {
+    width: 28px;
+    height: 28px;
+    display: block;
 }
 
 /* Mobile Menu Button - Hidden on Desktop */
