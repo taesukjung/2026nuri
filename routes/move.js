@@ -2,7 +2,8 @@ var express = require('express');
 var router = express.Router();
 
 /* GET Move Target Page. */
-router.get('/:dir/:file', function (req, res, next) {
+// 🛡️ Sentinel: added strict regex constraints to prevent LFI path traversal
+router.get('/:dir([a-zA-Z0-9_-]+)/:file([a-zA-Z0-9_.-]+)', function (req, res, next) {
     res.render(req.params.dir + "/" + req.params.file, {
         emailTo: req.query.emailTo
     })
