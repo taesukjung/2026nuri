@@ -6,9 +6,12 @@ $(document).ready(function () {
     // Mobile Menu Toggle
     $(document).on('click', '.mobile-menu-btn', function () {
         $('.gnb').toggleClass('active');
+        const isActive = $('.gnb').hasClass('active');
+        $(this).attr('aria-expanded', isActive);
+        $(this).attr('aria-label', isActive ? '메뉴 닫기' : '메뉴 열기');
 
         // 메뉴 열렸을 때 스크롤 방지
-        if ($('.gnb').hasClass('active')) {
+        if (isActive) {
             $('body').css('overflow', 'hidden');
         } else {
             $('body').css('overflow', '');
@@ -23,9 +26,11 @@ $(document).ready(function () {
 
             // Close other open menus
             $('.nav-item').not($parent).removeClass('active');
+            $('.nav-item').not($parent).find('.nav-link').attr('aria-expanded', 'false');
 
             // Toggle current menu
             $parent.toggleClass('active');
+            $(this).attr('aria-expanded', $parent.hasClass('active'));
         }
     });
 
