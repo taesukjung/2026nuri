@@ -7,8 +7,11 @@ $(document).ready(function () {
     $(document).on('click', '.mobile-menu-btn', function () {
         $('.gnb').toggleClass('active');
 
+        const isExpanded = $('.gnb').hasClass('active');
+        $(this).attr('aria-expanded', isExpanded);
+
         // 메뉴 열렸을 때 스크롤 방지
-        if ($('.gnb').hasClass('active')) {
+        if (isExpanded) {
             $('body').css('overflow', 'hidden');
         } else {
             $('body').css('overflow', '');
@@ -20,19 +23,23 @@ $(document).ready(function () {
         if (window.innerWidth <= 768) {
             e.preventDefault();
             const $parent = $(this).closest('.nav-item');
+            const isActive = $parent.hasClass('active');
 
             // Close other open menus
-            $('.nav-item').not($parent).removeClass('active');
+            $('.nav-item').not($parent).removeClass('active')
+                .find('.nav-link').attr('aria-expanded', 'false');
 
             // Toggle current menu
             $parent.toggleClass('active');
+            $(this).attr('aria-expanded', !isActive);
         }
     });
 
     // 메뉴 외부 클릭 시 서브메뉴 닫기 (Mobile only)
     $(document).on('click', function (e) {
         if (window.innerWidth <= 768 && !$(e.target).closest('.gnb').length) {
-            $('.nav-item').removeClass('active');
+            $('.nav-item').removeClass('active')
+                .find('.nav-link').attr('aria-expanded', 'false');
         }
     });
 
@@ -40,8 +47,10 @@ $(document).ready(function () {
     $(window).resize(function () {
         if (window.innerWidth > 768) {
             $('.gnb').removeClass('active');
+            $('.mobile-menu-btn').attr('aria-expanded', 'false');
             $('body').css('overflow', '');
-            $('.nav-item').removeClass('active');
+            $('.nav-item').removeClass('active')
+                .find('.nav-link').attr('aria-expanded', 'false');
         }
     });
 
