@@ -1,0 +1,1 @@
+## 2026-05-18 - Removing extraneous DB queries before redirect/render\n**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without utilizing the fetched data in the response creates a performance bottleneck.\n**Action:** Verify fetched data is used and remove extraneous queries from route controllers.
