@@ -12,7 +12,15 @@ module.exports = () => {
             where: { w_id: 'admin' }
         })
             .then(function (record) {
-                return record && record.w_passwd == req.body.w_passwd;
+                if (!record || !record.w_passwd || typeof req.body.w_passwd !== 'string') {
+                    return false;
+                }
+                const dbPass = Buffer.from(record.w_passwd);
+                const reqPass = Buffer.from(req.body.w_passwd);
+                if (dbPass.length !== reqPass.length) {
+                    return false;
+                }
+                return require('crypto').timingSafeEqual(dbPass, reqPass);
             });
     };
 
