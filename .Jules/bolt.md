@@ -1,0 +1,3 @@
+## 2024-05-21 - Remove Unused Queries Before Redirects/Renders
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without utilizing the fetched data in the response creates a performance bottleneck. This often occurs when fetching unused data or incorrectly passing callbacks to Promise-based Sequelize methods which fail silently.
+**Action:** Always verify fetched data is used before `res.redirect()` or `res.render()` and remove any extraneous queries from route controllers to reduce database load and improve response times.
