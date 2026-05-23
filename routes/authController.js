@@ -1,6 +1,6 @@
 var express = require('express');
 var router = express.Router();
-
+var crypto = require('crypto');
 
 module.exports = () => {
 
@@ -12,7 +12,15 @@ module.exports = () => {
             where: { w_id: 'admin' }
         })
             .then(function (record) {
-                return record && record.w_passwd == req.body.w_passwd;
+                if (!record || typeof req.body.w_passwd !== 'string' || typeof record.w_passwd !== 'string') {
+                    return false;
+                }
+                const dbPassBuf = Buffer.from(record.w_passwd, 'utf8');
+                const reqPassBuf = Buffer.from(req.body.w_passwd, 'utf8');
+                if (dbPassBuf.length !== reqPassBuf.length) {
+                    return false;
+                }
+                return crypto.timingSafeEqual(dbPassBuf, reqPassBuf);
             });
     };
 
