@@ -1,0 +1,3 @@
+## 2024-10-24 - Redundant Database Queries Before Redirects
+**Learning:** Older controller logic passes callbacks to Sequelize Promises (like `count({}, callback)`) which don't execute or execute asynchronously causing overhead. Furthermore, queries like `findAll()` immediately preceding `res.redirect()` or `res.render()` without passing data are completely unnecessary and slow down response times significantly.
+**Action:** Always verify if queried data is actually utilized in the response. Eliminate unnecessary DB overhead by stripping unused `count()` or `findAll()` operations before redirects/renders. Ensure async DB methods use proper `.then()` chains instead of callbacks.
