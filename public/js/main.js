@@ -17,8 +17,12 @@ $(document).ready(function () {
     $(document).on('click', '.mobile-menu-btn', function () {
         $('.gnb').toggleClass('active');
 
+        const isActive = $('.gnb').hasClass('active');
+        $(this).attr('aria-expanded', isActive ? 'true' : 'false');
+        $(this).attr('aria-label', isActive ? '메뉴 닫기' : '메뉴 열기');
+
         // 메뉴 열렸을 때 스크롤 방지
-        if ($('.gnb').hasClass('active')) {
+        if (isActive) {
             $('body').css('overflow', 'hidden');
         } else {
             $('body').css('overflow', '');
@@ -30,12 +34,15 @@ $(document).ready(function () {
         if (window.innerWidth <= 768) {
             e.preventDefault();
             const $parent = $(this).closest('.nav-item');
+            const wasActive = $parent.hasClass('active');
 
             // Close other open menus
             $('.nav-item').not($parent).removeClass('active');
+            $('.nav-item').not($parent).find('.nav-link').attr('aria-expanded', 'false');
 
             // Toggle current menu
             $parent.toggleClass('active');
+            $(this).attr('aria-expanded', !wasActive ? 'true' : 'false');
         }
     });
 
@@ -43,6 +50,7 @@ $(document).ready(function () {
     $(document).on('click', function (e) {
         if (window.innerWidth <= 768 && !$(e.target).closest('.gnb').length) {
             $('.nav-item').removeClass('active');
+            $('.nav-link').attr('aria-expanded', 'false');
         }
     });
 
@@ -87,6 +95,8 @@ $(document).ready(function () {
         if (window.innerWidth > 768) {
             $('.gnb').removeClass('active');
             $('body').css('overflow', '');
+            $('.mobile-menu-btn').attr('aria-expanded', 'false').attr('aria-label', '메뉴 열기');
+            $('.nav-link').attr('aria-expanded', 'false');
         }
     });
 
