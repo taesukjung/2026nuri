@@ -1,0 +1,3 @@
+## 2024-05-28 - Extraneous Queries Before Redirect
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without utilizing the fetched data creates a performance bottleneck. The `findAll()` operation in particular can load entire tables into memory just to discard the result. Furthermore, older code passing callbacks to Sequelize methods (e.g., `count({}, function(result){...})`) causes unhandled promises or silent failures.
+**Action:** Verify if fetched data is utilized before rendering or redirecting. Remove extraneous queries from route controllers to reduce DB roundtrips and memory overhead. Use `.then()` instead of callbacks.
