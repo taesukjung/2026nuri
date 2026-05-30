@@ -18,7 +18,10 @@ $(document).ready(function () {
         $('.gnb').toggleClass('active');
 
         // 메뉴 열렸을 때 스크롤 방지
-        if ($('.gnb').hasClass('active')) {
+        const isActive = $('.gnb').hasClass('active');
+        $(this).attr('aria-expanded', isActive ? 'true' : 'false');
+
+        if (isActive) {
             $('body').css('overflow', 'hidden');
         } else {
             $('body').css('overflow', '');
@@ -33,9 +36,12 @@ $(document).ready(function () {
 
             // Close other open menus
             $('.nav-item').not($parent).removeClass('active');
+            $('.nav-item').not($parent).find('.nav-link').attr('aria-expanded', 'false');
 
             // Toggle current menu
             $parent.toggleClass('active');
+            const isActive = $parent.hasClass('active');
+            $(this).attr('aria-expanded', isActive ? 'true' : 'false');
         }
     });
 
@@ -43,6 +49,7 @@ $(document).ready(function () {
     $(document).on('click', function (e) {
         if (window.innerWidth <= 768 && !$(e.target).closest('.gnb').length) {
             $('.nav-item').removeClass('active');
+            $('.nav-link').attr('aria-expanded', 'false');
         }
     });
 
