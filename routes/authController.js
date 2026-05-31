@@ -7,12 +7,21 @@ module.exports = () => {
     // models/*.js 파일이름이 객체 이름이 된다.
     const { tbl_auth } = require('../models')
 
+    const crypto = require('crypto');
     const checkAdmin = (req) => {
         return tbl_auth.findOne({
             where: { w_id: 'admin' }
         })
             .then(function (record) {
-                return record && record.w_passwd == req.body.w_passwd;
+                if (!record || typeof record.w_passwd !== 'string' || typeof req.body.w_passwd !== 'string') {
+                    return false;
+                }
+                const dbPass = Buffer.from(record.w_passwd);
+                const inputPass = Buffer.from(req.body.w_passwd);
+                if (dbPass.length !== inputPass.length) {
+                    return false;
+                }
+                return crypto.timingSafeEqual(dbPass, inputPass);
             });
     };
 
