@@ -1,0 +1,3 @@
+## 2024-05-18 - Unused Database Queries Before Redirects
+**Learning:** Route controllers occasionally execute expensive database queries (like `findAll()` or `count()`) immediately before rendering templates or issuing redirects, without utilizing the fetched data. Furthermore, older code passes callbacks to Promise-based Sequelize methods (e.g., `tbl_bbs.count({}, function(result){...})`), which acts as silent DB overhead.
+**Action:** Always verify if fetched data from database queries is actually used in the response payload. If the data is discarded before a `res.redirect()` or `res.render()`, remove the extraneous queries entirely to prevent unnecessary DB load.

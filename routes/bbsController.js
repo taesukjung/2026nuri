@@ -99,9 +99,7 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // ⚡ Bolt: Removed unused count() query overhead before render to save DB resources
                 res.render('contact/contact1.html');
 
             });
