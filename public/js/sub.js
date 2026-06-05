@@ -6,13 +6,15 @@ $(document).ready(function () {
     // Mobile Menu Toggle
     $(document).on('click', '.mobile-menu-btn', function () {
         $('.gnb').toggleClass('active');
+        const isActive = $('.gnb').hasClass('active');
 
         // 메뉴 열렸을 때 스크롤 방지
-        if ($('.gnb').hasClass('active')) {
+        if (isActive) {
             $('body').css('overflow', 'hidden');
         } else {
             $('body').css('overflow', '');
         }
+        $(this).attr('aria-expanded', isActive ? 'true' : 'false');
     });
 
     // Submenu Accordion - Mobile Only (PC는 CSS hover로 처리)
@@ -23,9 +25,12 @@ $(document).ready(function () {
 
             // Close other open menus
             $('.nav-item').not($parent).removeClass('active');
+            $('.nav-item').not($parent).find('.nav-link').attr('aria-expanded', 'false');
 
             // Toggle current menu
             $parent.toggleClass('active');
+            const isActive = $parent.hasClass('active');
+            $(this).attr('aria-expanded', isActive ? 'true' : 'false');
         }
     });
 
@@ -33,6 +38,7 @@ $(document).ready(function () {
     $(document).on('click', function (e) {
         if (window.innerWidth <= 768 && !$(e.target).closest('.gnb').length) {
             $('.nav-item').removeClass('active');
+            $('.nav-item .nav-link').attr('aria-expanded', 'false');
         }
     });
 
@@ -41,7 +47,9 @@ $(document).ready(function () {
         if (window.innerWidth > 768) {
             $('.gnb').removeClass('active');
             $('body').css('overflow', '');
+            $('.mobile-menu-btn').attr('aria-expanded', 'false');
             $('.nav-item').removeClass('active');
+            $('.nav-item .nav-link').attr('aria-expanded', 'false');
         }
     });
 
