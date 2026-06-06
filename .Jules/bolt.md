@@ -1,0 +1,3 @@
+## 2024-06-06 - [Performance Anti-Pattern]
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without utilizing the fetched data in the response creates a performance bottleneck and unnecessary DB load. Older controller code also incorrectly passes callbacks to Promise-based Sequelize methods (e.g., `tbl_bbs.count({}, function(result){...})`), which may fail to execute as intended or fail silently, making the queries pure overhead.
+**Action:** Verify fetched data is actually used in the response payload. Remove extraneous queries from route controllers and convert any remaining callback-based Sequelize methods to proper Promise chains (`.then()`).
