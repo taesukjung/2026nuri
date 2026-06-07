@@ -1,0 +1,3 @@
+## 2024-06-07 - Remove Extraneous Database Queries Before Render/Redirect
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without utilizing the fetched data in the response creates a performance bottleneck. Older controller code also incorrectly passes callbacks to Promise-based Sequelize methods (e.g., `tbl_bbs.count({}, function(result){...})`) which fails silently.
+**Action:** Verify fetched data is used before redirection and remove extraneous queries. Replace `findAndCountAll` with `findAll` when count is unused.
