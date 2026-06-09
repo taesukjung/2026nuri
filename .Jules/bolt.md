@@ -1,0 +1,3 @@
+## 2024-05-24 - Unused Queries in Route Controllers
+**Learning:** Executing database queries like `findAll()` or `count()` (especially with incorrect callbacks) immediately before `res.redirect()` or `res.render()` without utilizing the fetched data creates a severe performance bottleneck. Additionally, using `findAndCountAll()` when the total count is unused adds an unnecessary `COUNT` query overhead.
+**Action:** Always verify that fetched data is used in the response, remove extraneous queries, and prefer `findAll()` over `findAndCountAll()` when pagination count is not needed, returning the array directly.
