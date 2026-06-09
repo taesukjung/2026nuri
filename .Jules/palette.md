@@ -1,3 +1,3 @@
-## 2026-02-10 - Inquiry Form Accessibility & Interaction
-**Learning:** The public inquiry form (`views/contact/inquiry.html`) was completely inaccessible to keyboard users (link-based submission) and lacked any feedback during submission, which is critical for a contact form.
-**Action:** Replace `<a>` with `<button type="submit">`, add hidden labels for screen readers, and implement a loading state during form submission. Apply similar patterns to other forms if encountered.
+## 2024-06-09 - Accessible Mobile Navigation
+**Learning:** Mobile menu toggle buttons and accordion submenus lacked `aria-expanded` and `aria-controls` attributes, leaving screen reader users without context about the menu's state (open/closed). We learned that to keep semantic HTML and consistent state management across duplicated client-side scripts, ARIA attributes must be managed in tandem with CSS class toggles (`.active`) in jQuery event handlers.
+**Action:** Always ensure `aria-expanded` is dynamically updated in JavaScript when toggling visibility classes (like `.active`) for menus and accordions, and statically add `aria-expanded="false"` and `aria-controls="[id]"` to the HTML source for initial load. When logic is duplicated (e.g. `main.js` and `sub.js`), replicate the a11y improvements to both.
