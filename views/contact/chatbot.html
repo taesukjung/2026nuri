@@ -33,10 +33,10 @@
         <table style="border-top: 1px solid #eee">
           <tr>
             <td width="100%">
-              <input type="text" id="message_text" style="width: 100%" onkeydown="on_enter()">
+              <input type="text" id="message_text" style="width: 100%" onkeydown="on_enter()" title="메시지 입력" placeholder="메시지를 입력하세요" aria-label="메시지 입력">
             </td>
             <td>
-              <button id="btn_send_message" onclick="send_message()"><img src="/images/icon_send.png"></button>
+              <button id="btn_send_message" onclick="send_message()" aria-label="메시지 전송"><img src="/images/icon_send.png" alt=""></button>
             </td>
           </tr>
         </table>
