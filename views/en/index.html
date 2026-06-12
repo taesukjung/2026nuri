@@ -339,10 +339,10 @@
         <table class="input_text_area">
           <tr>
             <td>
-              <input type="text" id="message_text" class="input_text" onkeydown="on_enter()">
+              <input type="text" id="message_text" class="input_text" onkeydown="on_enter()" title="Enter your message" placeholder="Enter your message" aria-label="Enter your message">
             </td>
             <td width="33px">
-              <button id="btn_send_message" onclick="send_message()"><img src="images/icon_send.png"></button>
+              <button id="btn_send_message" onclick="send_message()" aria-label="Send message"><img src="images/icon_send.png" alt=""></button>
             </td>
           </tr>
         </table>
