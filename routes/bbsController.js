@@ -99,11 +99,7 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
                 res.render('contact/contact1.html');
-
             });
     });
 
