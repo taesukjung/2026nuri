@@ -3,15 +3,15 @@
         <a href="/" class="logo-link">
             <img src="/images/landing/logo-nuriinfos_w.svg" alt="NURIINFOS" class="logo">
         </a>
-        <button class="mobile-menu-btn" aria-label="메뉴 열기">
+        <button class="mobile-menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb-menu">
             <span></span>
             <span></span>
             <span></span>
         </button>
-        <ul class="gnb-menu">
+        <ul id="gnb-menu" class="gnb-menu">
             <li class="nav-item">
-                <a href="#" class="nav-link">ABOUT</a>
-                <ul class="sub-menu">
+                <a href="#" class="nav-link" aria-expanded="false" aria-controls="submenu-about">ABOUT</a>
+                <ul id="submenu-about" class="sub-menu">
                     <li><a href="/company/introduction">기업 개요</a></li>
                     <li><a href="/company/history">연혁 &amp; 인증</a></li>
                     <li><a href="/company/careers">인재 채용</a></li>
@@ -19,31 +19,31 @@
                 </ul>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">BUSINESS</a>
-                <ul class="sub-menu">
+                <a href="#" class="nav-link" aria-expanded="false" aria-controls="submenu-business">BUSINESS</a>
+                <ul id="submenu-business" class="sub-menu">
                     <li><a href="/business/retail">스마트 유통</a></li>
                     <li><a href="/business/public">지능형 공공</a></li>
                     <li><a href="/business/cloud">클라우드 인프라</a></li>
                 </ul>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">SOLUTIONS</a>
-                <ul class="sub-menu">
+                <a href="#" class="nav-link" aria-expanded="false" aria-controls="submenu-solutions">SOLUTIONS</a>
+                <ul id="submenu-solutions" class="sub-menu">
                     <li><a href="/solutions/anyworks">Anyworks®</a></li>
                     <li><a href="/solutions/studioloop">StudioLoop®</a></li>
                     <li><a href="/solutions/saida">Saida®</a></li>
                 </ul>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">ARCHIVE</a>
-                <ul class="sub-menu">
+                <a href="#" class="nav-link" aria-expanded="false" aria-controls="submenu-archive">ARCHIVE</a>
+                <ul id="submenu-archive" class="sub-menu">
                     <li><a href="/archive/casestudy">구축 사례</a></li>
                     <li><a href="/archive/notice">공지사항</a></li>
                 </ul>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">CONTACT</a>
-                <ul class="sub-menu">
+                <a href="#" class="nav-link" aria-expanded="false" aria-controls="submenu-contact">CONTACT</a>
+                <ul id="submenu-contact" class="sub-menu">
                     <li><a href="/contact/support">기술지원</a></li>
                     <li><a href="/contact/inquiry">문의하기</a></li>
                 </ul>
