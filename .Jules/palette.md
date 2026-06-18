@@ -1,3 +1,3 @@
-## 2026-02-10 - Inquiry Form Accessibility & Interaction
-**Learning:** The public inquiry form (`views/contact/inquiry.html`) was completely inaccessible to keyboard users (link-based submission) and lacked any feedback during submission, which is critical for a contact form.
-**Action:** Replace `<a>` with `<button type="submit">`, add hidden labels for screen readers, and implement a loading state during form submission. Apply similar patterns to other forms if encountered.
+## 2024-05-18 - Mobile Navigation ARIA Expanded
+**Learning:** When using jQuery to handle mobile menu and accordion navigation, `aria-expanded` states must be explicitly stringified (`'true'` or `'false'`) and toggled alongside class changes. Sibling states should also be reset when opening a new submenu to ensure correct screen reader feedback.
+**Action:** Always verify that interactive elements managed by JavaScript dynamically update their ARIA states correctly, especially in mobile views.
