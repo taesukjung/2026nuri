@@ -99,11 +99,8 @@ module.exports = (app) => {
             b_text: req.body.b_text
         })
             .then(result => {
-                tbl_bbs.count({}, function (result) {
-                    console.log("INSERT : " + result)
-                })
+                // Bolt: Extraneous DB queries were removed here as they were unused before rendering.
                 res.render('contact/contact1.html');
-
             });
     });
 
