@@ -1,0 +1,3 @@
+## 2024-05-24 - Unused Query Fetches Before Response
+**Learning:** Found older controller code that executes database queries (`findAll()`, `count()`) immediately before `res.redirect()` or `res.render()` without utilizing the fetched data. The `count()` queries also incorrectly passed callbacks to Promise-based Sequelize methods (e.g., `tbl_bbs.count({}, function(result){...})`), meaning they might fail to execute correctly or fail silently. This creates pure overhead.
+**Action:** Always verify that fetched data is actually passed to the view or used before sending a response. Remove queries that exist purely as a side effect if their data isn't used, and ensure Sequelize queries use proper Promise chains (`.then()`) instead of callbacks.
