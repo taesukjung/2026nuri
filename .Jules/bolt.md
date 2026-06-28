@@ -1,0 +1,3 @@
+## 2024-10-24 - Unnecessary Sequelize Queries
+**Learning:** Found instances where expensive DB queries (`count()`, `findAll()`, `findAndCountAll()`) were executed immediately before redirects or renders without utilizing their results, creating pure overhead. Older controller code incorrectly passes callbacks to Promise-based Sequelize methods (e.g., `tbl_bbs.count({}, function(result){...})`) which fail to execute or fail silently. Using `findAndCountAll` when only `.rows` is needed in the response adds an unnecessary COUNT query.
+**Action:** Remove unutilized queries before redirects/renders. Convert `findAndCountAll` to `findAll` when pagination/count isn't needed, saving one query per request.
