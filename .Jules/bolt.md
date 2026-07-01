@@ -1,0 +1,3 @@
+## 2024-07-01 - Remove Unused Sequelize Queries Before Redirects
+**Learning:** Found instances where `count()` and `findAll()` queries were being executed immediately before `res.redirect()` or `res.render()` without utilizing the fetched data. Furthermore, `count()` with a callback fails silently in this version of Sequelize. Using `findAndCountAll` when only `.rows` is needed also adds unnecessary DB load.
+**Action:** Always verify that the results of database queries are actually consumed by the subsequent route response. Replace `findAndCountAll` with `findAll` when pagination metadata (`.count`) is unused.
