@@ -1,0 +1,3 @@
+## 2024-07-02 - Unutilized DB queries before redirect
+**Learning:** Executing database queries like `findAll()` or `count()` immediately before `res.redirect()` or `res.render()` without utilizing the fetched data in the response creates a performance bottleneck. Also, passing callbacks to Promise-based Sequelize methods (e.g. `count({}, function(result){...})`) causes the query to fail to execute properly or fail silently.
+**Action:** Remove unutilized database queries before redirects and renders to improve response times, and avoid passing callbacks to Promise-based Sequelize methods by using `.then()` chains instead.
