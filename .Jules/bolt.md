@@ -1,0 +1,3 @@
+## 2026-07-04 - Sequelize Unused Query Anti-Pattern
+**Learning:** Found an anti-pattern in route controllers where `count()` and `findAll()` queries were executed immediately before a `res.redirect()` or `res.render()`, but the results were entirely discarded. This adds unnecessary database overhead and slows down response times. Furthermore, passing callbacks to Promise-based Sequelize methods (e.g., `count({}, function(result){...})`) causes issues.
+**Action:** Always verify if the data fetched by a database query is actually utilized in the subsequent response logic. If not, remove the query to eliminate the performance bottleneck. Use `.then()` chains instead of callbacks for Sequelize methods.
